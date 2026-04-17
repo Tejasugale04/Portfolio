@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400;
+  color: #ffffff;
+  background-color: #0a0a0a;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.25em] text-white/50;
+  }
+
+  .btn-filled-dark {
+    @apply inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-white text-ink text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white/90 hover:scale-[1.03] border border-white transition-all duration-300;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-transparent text-white text-xs font-semibold uppercase tracking-[0.2em] border border-white/40 hover:bg-white hover:text-ink transition-all duration-300;
+  }
+
+  .btn-filled-light {
+    @apply inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-white text-ink text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white/90 hover:scale-[1.03] transition-all duration-300;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+    background-size: 10px 10px;
+  }
+
+  /* Hide scrollbar but keep scrolling */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Universal dark card with always-on shimmering top border */
+  .dark-card {
+    @apply relative bg-white/[0.02] border border-white/10 overflow-hidden;
+  }
+
+  .dark-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer-border 3.5s linear infinite;
+    pointer-events: none;
+  }
+}
