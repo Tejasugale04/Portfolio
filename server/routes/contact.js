@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const Contact = require("../models/Contact");
+const { sendContactEmail } = require("../utils/mailer");
 
 // POST /api/contact — save a new contact message
 router.post("/", async (req, res) => {
@@ -12,6 +13,11 @@ router.post("/", async (req, res) => {
     }
 
     const contact = await Contact.create({ name, email, subject, message });
+
+    sendContactEmail({ name, email, subject, message }).catch((err) => {
+      console.error("Failed to send contact email:", err.message);
+    });
+
     res.status(201).json({ success: true, data: contact });
   } catch (error) {
     res.status(500).json({ error: "Server error. Please try again later." });
